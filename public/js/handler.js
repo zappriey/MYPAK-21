@@ -10,6 +10,7 @@
 //   limit(kind) -> boolean                                        // pilihan: had kadar (true = dibenarkan)
 // }
 function MP_createHandler(env) {
+  if (!env || !env.db) throw new Error('Fungsi dalaman. Dalam editor Apps Script, pilih fungsi "setup" dalam senarai lungsur dan tekan Run.');
   var SKILLS = ['Mendengar & Bertutur', 'Membaca', 'Menulis', 'Seni Bahasa', 'Tatabahasa'];
   var MODES = ['Bukan Digital (Kos Rendah)', 'Digital Interaktif', 'Main Peranan / Kinestetik'];
   var PHASES = ['Set Induksi', 'Langkah Perkembangan', 'Pengukuhan / Penutup'];
