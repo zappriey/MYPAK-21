@@ -6,7 +6,7 @@
   const field = (id, label, value = '', attrs = '') => `<div><label class="lbl" for="${id}">${label}</label><input id="${id}" class="field" value="${esc(value)}" ${attrs}></div>`;
   const area = (id, label, value = '', rows = 3) => `<div><label class="lbl" for="${id}">${label}</label><textarea id="${id}" rows="${rows}" class="field">${esc(value)}</textarea></div>`;
   const STATUS = { pending: ['Menunggu', 'bg-amber-50 text-amber-800'], published: ['Diluluskan', 'bg-emerald-50 text-emerald-800'], revision: ['Perlu Pembetulan', 'bg-blue-50 text-blue-800'], rejected: ['Ditolak', 'bg-rose-50 text-rose-800'] };
-  const TITLES = { semakan: 'Semakan Kongsi Idea PAK-21', header: 'Pengepala & Navigasi', hero: 'Hero & Statistik', aktiviti: 'Direktori Aktiviti', form: 'Borang Sumbangan Guru', penjana: 'Penjana RPH, DSKP & Model Pengajaran', footer: 'Footer', akaun: 'Tukar Kata Laluan' };
+  const TITLES = { semakan: 'Semakan Kongsi Idea PAK-21', header: 'Navigasi', hero: 'Statistik', aktiviti: 'Direktori Aktiviti', form: 'Borang Sumbangan Guru', penjana: 'Penjana RPH, DSKP & Model Pengajaran', footer: 'Footer', akaun: 'Tukar Kata Laluan' };
   let content = {};
   let current = 'semakan';
 

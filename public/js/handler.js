@@ -181,7 +181,7 @@ function MP_createHandler(env) {
     }
     if (p === '/admin/activities' && method === 'GET') return published().map(clone);
     if (p === '/admin/activities' && method === 'POST') {
-      var na = { id: rid('act-'), steps: [], likes: 0, images: [], isCommunity: false, status: 'published', adminNote: '', createdAt: now(), author: 'Pangkalan Data Teras Pedagogi-BM 21', school: '', level: '' };
+      var na = { id: rid('act-'), steps: [], likes: 0, images: [], isCommunity: false, status: 'published', adminNote: '', createdAt: now(), author: 'Pangkalan Data Teras MYPAK-21', school: '', level: '' };
       applyActivity(na, body); db.activities.push(na); env.save('activities');
       return clone(na);
     }

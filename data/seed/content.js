@@ -1,7 +1,7 @@
 // Kandungan segmen yang boleh disunting melalui Papan Pemuka Admin.
 module.exports = {
   header: {
-    name: 'Portal Pedagogi-BM 21',
+    name: 'MYPAK-21',
     badge: 'Inovasi PdP',
     subtitle: 'Direktori PAK-21 & Permainan Bahasa Melayu DSKP',
     tabs: [

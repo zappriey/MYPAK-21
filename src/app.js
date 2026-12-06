@@ -195,7 +195,7 @@ function createApp({ db, uploadDir, secureCookie = false, publicDir = path.join(
     const id = 'act-' + crypto.randomBytes(5).toString('hex');
     const cols = Object.keys(data);
     db.prepare(`INSERT INTO activities (id, ${cols.join(',')}, author, status) VALUES (?, ${cols.map(() => '?').join(',')}, ?, 'published')`)
-      .run(id, ...cols.map((c) => data[c]), data.author || 'Pangkalan Data Teras Pedagogi-BM 21');
+      .run(id, ...cols.map((c) => data[c]), data.author || 'Pangkalan Data Teras MYPAK-21');
     res.status(201).json(rowToActivity(db.prepare('SELECT * FROM activities WHERE id = ?').get(id), { admin: true }));
   });
 

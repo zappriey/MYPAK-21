@@ -1,4 +1,4 @@
-# MYPAK-21 · Portal Pedagogi-BM 21
+# MYPAK-21
 
 Portal untuk guru Bahasa Melayu yang mengandungi:
 
