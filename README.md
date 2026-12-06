@@ -71,3 +71,14 @@ data/       data benih: aktiviti, kandungan, model dan DSKP T4 & T5
 scripts/    pengekstrak SK/SP daripada PDF DSKP
 test/       ujian API
 ```
+
+## Backend Google Sheets (Vercel + Google Apps Script)
+
+Portal di Vercel boleh menggunakan Google Sheets sebagai backend sebenar (data dikongsi oleh semua pengguna):
+
+- `apps-script/Code.gs`: skrip Apps Script lengkap (dijana dengan `npm run build:gas` daripada `public/js/handler.js` + `apps-script/adapter.js`).
+- Data dalam tab Sheet (Aktiviti, Kandungan, Model, DSKP, SumberDSKP, Suka); gambar BBM dalam folder Google Drive.
+- Frontend menghantar setiap panggilan `/api/*` ke URL Web App apabila pemboleh ubah Vercel `GAS_URL` ditetapkan.
+  Tanpa `GAS_URL`, portal kekal dalam Mod Demo.
+
+Langkah persediaan penuh: [docs/SETUP-GOOGLE-SHEETS.md](docs/SETUP-GOOGLE-SHEETS.md).

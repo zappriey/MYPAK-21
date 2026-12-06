@@ -2,23 +2,94 @@
 window.MP = (() => {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  const CFG = window.MP_CONFIG || {};
+  const TOKEN_KEY = 'mp_gas_token';
+
+  function splitUrl(url) {
+    const [path, qs = ''] = String(url).split('?');
+    const query = {};
+    new URLSearchParams(qs).forEach((v, k) => { query[k] = v; });
+    return { path, query };
+  }
+
+  function readDataUrl(file) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+  }
+
+  // Kecilkan gambar (maks. 1600px, JPEG) sebelum dihantar ke Google Sheets / Mod Demo.
+  async function compressImage(file, max = 1600) {
+    try {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || typeof createImageBitmap !== 'function') throw new Error('skip');
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const out = c.toDataURL('image/jpeg', 0.85);
+      if (!out.startsWith('data:image/jpeg')) throw new Error('skip');
+      return { name: file.name.replace(/\.\w+$/, '') + '.jpg', data: out };
+    } catch (e) {
+      return { name: file.name, data: await readDataUrl(file) };
+    }
+  }
+
+  async function formToObject(fd) {
+    const o = { images: [] };
+    for (const [k, v] of fd.entries()) {
+      if (k === 'images') { if (v && v.size) o.images.push(await compressImage(v)); }
+      else o[k] = v;
+    }
+    return o;
+  }
+
+  function voterId() {
+    let v = localStorage.getItem('mp_voter');
+    if (!v) { v = 'v' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('mp_voter', v); }
+    return v;
+  }
+
   async function api(url, opts = {}) {
-    const o = { credentials: 'same-origin', ...opts };
+    const method = (opts.method || (opts.json !== undefined ? 'POST' : 'GET')).toUpperCase();
+    const fail = (status, message) => { const e = new Error(message); e.status = status; return e; };
+
+    // Backend Google Sheets (Google Apps Script) atau Mod Demo: hantar objek JSON biasa.
+    if (CFG.gasUrl || window.MP_DEMO) {
+      const { path, query } = splitUrl(url);
+      let body = opts.json;
+      if (body === undefined && opts.body instanceof FormData) body = await formToObject(opts.body);
+      else if (body === undefined && typeof opts.body === 'string') body = JSON.parse(opts.body);
+      if (!CFG.gasUrl) {
+        try { return window.MP_DEMO.handle(method, path, query, body); }
+        catch (e) { if (!e.status) e.status = 500; throw e; }
+      }
+      let res;
+      try {
+        res = await fetch(CFG.gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // elak preflight CORS Apps Script
+          body: JSON.stringify({ method, path, query, body: body || {}, token: localStorage.getItem(TOKEN_KEY) || '', voter: voterId() })
+        });
+      } catch (e) { throw fail(0, 'Tidak dapat menghubungi pelayan Google. Semak sambungan internet anda.'); }
+      const out = await res.json().catch(() => null);
+      if (!out) throw fail(502, 'Jawapan pelayan Google tidak sah. Pastikan Web App Apps Script dikerahkan untuk "Sesiapa sahaja".');
+      if (!out.ok) {
+        if (out.status === 401 && path !== '/api/admin/login') localStorage.removeItem(TOKEN_KEY);
+        throw fail(out.status || 500, out.error || 'Ralat pelayan.');
+      }
+      if (path === '/api/admin/login' && out.data && out.data.token) localStorage.setItem(TOKEN_KEY, out.data.token);
+      if (path === '/api/admin/logout') localStorage.removeItem(TOKEN_KEY);
+      return out.data;
+    }
+
+    // Pelayan penuh (Express).
+    const o = { credentials: 'same-origin', ...opts, method };
     if (o.json !== undefined) {
-      o.method = o.method || 'POST';
       o.headers = { 'Content-Type': 'application/json', ...(o.headers || {}) };
       o.body = JSON.stringify(o.json);
       delete o.json;
     }
-    if (window.MP_DEMO) {
-      let body = o.body;
-      if (typeof body === 'string') body = JSON.parse(body);
-      try { return await window.MP_DEMO.handle((o.method || 'GET').toUpperCase(), url, body); }
-      catch (e) { if (!e.status) e.status = 500; throw e; }
-    }
     const res = await fetch(url, o);
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) { const e = new Error(data.error || 'Ralat ' + res.status); e.status = res.status; throw e; }
+    if (!res.ok) throw fail(res.status, data.error || 'Ralat ' + res.status);
     return data;
   }
 
