@@ -1,0 +1,810 @@
+[
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.1",
+  "sk": "Mendengar, mengenal dan menyebut perkataan, rangkai kata, istilah dan ungkapan serta intonasi ayat dalam pelbagai ujaran.",
+  "sp": [
+   {
+    "kod": "1.1.1",
+    "teks": "Mendengar, mengenal, menyebut dan mengenal pasti perbezaan sebutan perkataan, rangkai kata, istilah dan ungkapan dalam pelbagai ujaran dengan jelas dan betul."
+   },
+   {
+    "kod": "1.1.2",
+    "teks": "Mendengar, memahami dan menuturkan ayat dalam pelbagai ujaran dengan betul."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.2",
+  "sk": "Mendengar dan memahami perkataan, rangkai kata, istilah, ungkapan dan ayat dalam pelbagai ujaran.",
+  "sp": [
+   {
+    "kod": "1.2.1",
+    "teks": "Mendengar dan memberikan respons dengan mengutamakan aspek kejelasan, nada, dan kefasihan dengan betul."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.3",
+  "sk": "Mendengar dan memahami maklumat, fakta, idea dan hujah dalam pelbagai wacana dan memberikan respons.",
+  "sp": [
+   {
+    "kod": "1.3.1",
+    "teks": "Mendengar, menyebut semula dan menyusun fakta serta hujah daripada pelbagai situasi dengan betul, tepat dan bermakna."
+   },
+   {
+    "kod": "1.3.2",
+    "teks": "Mendengar, menganalisis dan menerangkan maklumat daripada pelbagai wacana dengan betul dan bermakna."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.4",
+  "sk": "Berbicara tentang sesuatu perkara dalam pelbagai situasi formal dan tidak formal.",
+  "sp": [
+   {
+    "kod": "1.4.1",
+    "teks": "Menyampaikan pendapat tentang sesuatu perkara dalam perbualan santai secara bertatasusila."
+   },
+   {
+    "kod": "1.4.2",
+    "teks": "Menyampaikan pendapat tentang sesuatu perkara melalui ceramah, syarahan dan forum dengan yakin secara bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.5",
+  "sk": "Bersoal jawab tentang sesuatu perkara dengan menggunakan pelbagai soalan.",
+  "sp": [
+   {
+    "kod": "1.5.1",
+    "teks": "Mengenal pasti jenis, kesesuaian soalan dan kesesuaian masa untuk mengemukakan soalan terhadap individu atau kelompok secara bertatasusila."
+   },
+   {
+    "kod": "1.5.2",
+    "teks": "Mendengar dan menilai keseluruhan soalan serta memberikan respons yang betul secara berhemah dan bertatasusila."
+   },
+   {
+    "kod": "1.5.3",
+    "teks": "Bersoal jawab dalam situasi untuk meningkatkan kebolehpasaran diri dalam bidang pendidikan dan kerjaya dengan yakin."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.6",
+  "sk": "Mempersembahkan maklumat secara lisan tentang sesuatu perkara dalam pelbagai situasi.",
+  "sp": [
+   {
+    "kod": "1.6.1",
+    "teks": "Menyampaikan maklumat yang betul dan tepat dalam bentuk pembentangan serta perbahasan dengan jelas dan intonasi yang sesuai secara bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.7",
+  "sk": "Berbincang dan berunding tentang sesuatu perkara.",
+  "sp": [
+   {
+    "kod": "1.7.1",
+    "teks": "Berbincang dengan mengemukakan idea yang bernas dan rasional tentang sesuatu perkara secara bertatasusila."
+   },
+   {
+    "kod": "1.7.2",
+    "teks": "Berunding untuk menyelesaikan masalah secara kritis dan rasional menggunakan bahasa yang santun."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.8",
+  "sk": "Mengulas sesuatu perkara, isu atau topik.",
+  "sp": [
+   {
+    "kod": "1.8.1",
+    "teks": "Merumus isu semasa dengan kritis dan bernas secara jelas menggunakan ayat yang betul dan gramatis."
+   },
+   {
+    "kod": "1.8.2",
+    "teks": "Mengulas karya dengan menyatakan kekuatan dan kelemahan secara jelas, bernas dan kritis menggunakan ayat yang betul dan gramatis."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Membaca",
+  "kod": "2.1",
+  "sk": "Membaca secara mekanis pelbagai bahan prosa dan puisi.",
+  "sp": [
+   {
+    "kod": "2.1.1",
+    "teks": "Membaca teks syarahan dan pidato dengan sebutan dan intonasi yang betul, nada yang sesuai serta kepantasan yang wajar."
+   },
+   {
+    "kod": "2.1.2",
+    "teks": "Membaca skrip drama dengan intonasi yang betul dan nada yang sesuai."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Membaca",
+  "kod": "2.2",
+  "sk": "Membaca untuk memahami makna perkataan, rangkai kata, istilah, serta ungkapan dan ayat dalam pelbagai bahan.",
+  "sp": [
+   {
+    "kod": "2.2.1",
+    "teks": "Membaca, mengenal pasti dan menjelaskan maklumat tersurat dan tersirat dengan betul daripada pelbagai bahan primer."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Membaca",
+  "kod": "2.3",
+  "sk": "Membaca untuk memproses maklumat daripada pelbagai bahan.",
+  "sp": [
+   {
+    "kod": "2.3.1",
+    "teks": "Membaca dan menilai bentuk serta kandungan teks daripada pelbagai bahan dengan betul dan tepat."
+   },
+   {
+    "kod": "2.3.2",
+    "teks": "Membaca dan membanding beza maklumat daripada pelbagai bahan teks dengan betul."
+   },
+   {
+    "kod": "2.3.3",
+    "teks": "Membaca dan membuat kesimpulan daripada bahan dengan betul."
+   },
+   {
+    "kod": "2.3.4",
+    "teks": "Membaca dan mendapatkan penyelesaian masalah secara rasional."
+   },
+   {
+    "kod": "2.3.5",
+    "teks": "Membaca dan mengulas pandangan penulis secara rasional."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Membaca",
+  "kod": "2.4",
+  "sk": "Membaca secara ekstensif pelbagai bahan untuk mengukuhkan penguasaan bahasa dan meluaskan pengetahuan bagi pembangunan diri.",
+  "sp": [
+   {
+    "kod": "2.4.1",
+    "teks": "Membaca dan menghayati pelbagai bahan fiksyen dan bukan fiksyen untuk meningkatkan penguasaan kosa kata dalam pelbagai bidang."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Menulis",
+  "kod": "3.1",
+  "sk": "Menulis untuk menerangkan makna kata dan istilah, rangkai kata, ungkapan dan ayat.",
+  "sp": [
+   {
+    "kod": "3.1.1",
+    "teks": "Menulis untuk membina ayat dengan membezakan makna kata, istilah, maksud rangkai kata, dan ungkapan dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Menulis",
+  "kod": "3.2",
+  "sk": "Menulis untuk mengemukakan maklumat tentang sesuatu perkara.",
+  "sp": [
+   {
+    "kod": "3.2.1",
+    "teks": "Menulis untuk meramal sesuatu perkara yang dibaca, didengar dan ditonton dengan memberikan justifikasi menggunakan ayat yang gramatis."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Menulis",
+  "kod": "3.3",
+  "sk": "Menulis untuk melengkapkan maklumat dalam pelbagai bahan.",
+  "sp": [
+   {
+    "kod": "3.3.1",
+    "teks": "Menulis dan melengkapkan maklumat dalam pelbagai bahan mengikut situasi dan keperluan."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Menulis",
+  "kod": "3.4",
+  "sk": "Menulis untuk menghasilkan sesuatu penulisan secara terancang.",
+  "sp": [
+   {
+    "kod": "3.4.1",
+    "teks": "Menulis kerangka karangan dengan menyusun dan menganalisis isi penting secara terancang."
+   },
+   {
+    "kod": "3.4.2",
+    "teks": "Menulis pelbagai jenis perenggan pendahuluan yang menepati tema menggunakan laras bahasa yang sesuai dan gramatis."
+   },
+   {
+    "kod": "3.4.3",
+    "teks": "Menulis perenggan isi dengan huraian yang jelas dan kritis menggunakan bahasa yang gramatis."
+   },
+   {
+    "kod": "3.4.4",
+    "teks": "Menulis untuk membuat kesimpulan yang lengkap dan menepati tema menggunakan ayat yang gramatis dan ungkapan yang menarik."
+   },
+   {
+    "kod": "3.4.5",
+    "teks": "Menulis untuk menghasilkan karangan dengan wacana yang lengkap, bahasa yang gramatis dan ungkapan yang menarik."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Menulis",
+  "kod": "3.5",
+  "sk": "Menulis untuk mengolah maklumat bagi menghasilkan pelbagai bentuk penulisan dan grafik.",
+  "sp": [
+   {
+    "kod": "3.5.1",
+    "teks": "Mengolah pelbagai bahan menggunakan ayat yang gramatis dan penanda wacana yang sesuai."
+   },
+   {
+    "kod": "3.5.2",
+    "teks": "Mengolah maklumat daripada pelbagai bahan dalam bentuk grafik yang sesuai dan menarik."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Menulis",
+  "kod": "3.6",
+  "sk": "Mengedit dan memurnikan pelbagai teks.",
+  "sp": [
+   {
+    "kod": "3.6.1",
+    "teks": "Menganalisis kesalahan bahasa dan kejituan idea dalam pelbagai teks."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Seni Bahasa",
+  "kod": "4.1",
+  "sk": "Memahami dan mengapresiasi karya sastera.",
+  "sp": [
+   {
+    "kod": "4.1.1",
+    "teks": "Memahami dan mengapresiasi prosa moden dan prosa tradisional dengan menyatakan respons peribadi yang sesuai terhadap karya."
+   },
+   {
+    "kod": "4.1.2",
+    "teks": "Memahami dan mengapresiasi puisi moden dan puisi tadisional dengan menyatakan respons peribadi yang sesuai terhadap karya."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Seni Bahasa",
+  "kod": "4.2",
+  "sk": "Memahami dan menggunakan peribahasa dalam lisan dan penulisan.",
+  "sp": [
+   {
+    "kod": "4.2.1",
+    "teks": "Menggunakan peribahasa dan menghubung kait maksudnya dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Seni Bahasa",
+  "kod": "4.3",
+  "sk": "Menghasilkan karya kreatif dalam bentuk prosa dan puisi.",
+  "sp": [
+   {
+    "kod": "4.3.1",
+    "teks": "Menghasilkan skrip drama secara berpandu dengan menggunakan gaya bahasa yang sesuai dan menarik."
+   },
+   {
+    "kod": "4.3.2",
+    "teks": "Menghasilkan seloka menggunakan idea yang kreatif serta bahasa yang indah dan bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Seni Bahasa",
+  "kod": "4.4",
+  "sk": "Mempersembahkan pelbagai prosa dan puisi secara kreatif.",
+  "sp": [
+   {
+    "kod": "4.4.1",
+    "teks": "Mempersembahkan sketsa dalam bentuk multimedia secara kreatif dan menarik."
+   },
+   {
+    "kod": "4.4.2",
+    "teks": "Mempersembahkan syair dan pantun dengan nada dan intonasi yang sesuai menggunakan pelbagai media secara kreatif."
+   },
+   {
+    "kod": "4.4.3",
+    "teks": "Mempersembahkan cerpen secara langsung dengan kreatif dan menarik."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Tatabahasa",
+  "kod": "5.1",
+  "sk": "Memahami dan menggunakan bentuk kata yang sesuai dalam pelbagai bidang",
+  "sp": [
+   {
+    "kod": "5.1.1",
+    "teks": "Mengenal pasti dan menggunakan bentuk kata tunggal dan kata majmuk dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.1.2",
+    "teks": "Mengenal pasti dan menggunakan pelbagai kata terbitan dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.1.3",
+    "teks": "Mengenal pasti dan menggunakan bentuk kata ganda dan akronim dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Tatabahasa",
+  "kod": "5.2",
+  "sk": "Memahami dan menggunakan golongan kata yang sesuai dalam pelbagai bidang",
+  "sp": [
+   {
+    "kod": "5.2.1",
+    "teks": "Mengenal pasti dan menggunakan golongan kata nama dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.2.2",
+    "teks": "Mengenal pasti dan menggunakan golongan kata kerja dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.2.3",
+    "teks": "Mengenal pasti dan menggunakan golongan kata adjektif dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.2.4",
+    "teks": "Mengenal pasti dan menggunakan golongan kata tugas dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 4,
+  "skill": "Tatabahasa",
+  "kod": "5.3",
+  "sk": "Memahami dan menggunakan ayat yang sesuai dalam pelbagai bidang",
+  "sp": [
+   {
+    "kod": "5.3.1",
+    "teks": "Mengenal pasti dan menggunakan frasa nama, frasa kerja, frasa adjektif dan frasa sendi nama dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.3.2",
+    "teks": "Mengenal pasti dan menggunakan ayat dasar yang betul."
+   },
+   {
+    "kod": "5.3.3",
+    "teks": "Mengenal pasti dan menggunakan ayat tunggal susunan biasa dan susunan songsang, dan ayat majmuk yang betul mengikut konteks."
+   },
+   {
+    "kod": "5.3.4",
+    "teks": "Mengenal pasti dan menggunakan ayat penyata, ayat tanya, ayat perintah dan ayat seruan yang betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.1",
+  "sk": "Mendengar, mengenal dan menyebut perkataan, rangkai kata, istilah dan ungkapan serta intonasi ayat dalam pelbagai ujaran.",
+  "sp": [
+   {
+    "kod": "1.1.1",
+    "teks": "Mendengar, mengenal, menyebut dan mengenal pasti perbezaan makna dan fungsi perkataan, rangkai kata, istilah dan ungkapan dalam pelbagai jenis komunikasi lisan dengan jelas dan betul."
+   },
+   {
+    "kod": "1.1.2",
+    "teks": "Mendengar, memahami dan menuturkan ayat dalam pelbagai jenis komunikasi lisan dengan betul."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.2",
+  "sk": "Mendengar dan memahami perkataan, rangkai kata, istilah, ungkapan dan ayat dalam pelbagai ujaran.",
+  "sp": [
+   {
+    "kod": "1.2.1",
+    "teks": "Mendengar dan memberikan respons dalam pelbagai jenis ayat tanpa mengubah maksud konteks ayat."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.3",
+  "sk": "Mendengar dan memahami maklumat, fakta, idea dan hujah dalam pelbagai wacana dan memberikan respons.",
+  "sp": [
+   {
+    "kod": "1.3.1",
+    "teks": "Mendengar dan menghubungkaitkan maklumat daripada pengetahuan sedia ada dengan fakta baharu secara betul, tepat dan bermakna."
+   },
+   {
+    "kod": "1.3.2",
+    "teks": "Mendengar dan menjana idea baharu daripada maklumat yang diperoleh dengan betul dan bermakna."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.4",
+  "sk": "Berbicara tentang sesuatu perkara dalam pelbagai situasi formal dan tidak formal.",
+  "sp": [
+   {
+    "kod": "1.4.1",
+    "teks": "Memberikan maklum balas yang berbentuk idea baharu dalam perbualan secara bertatasusila."
+   },
+   {
+    "kod": "1.4.2",
+    "teks": "Berbahas tentang sesuatu perkara dengan mengemukakan fakta yang logik dan relevan secara bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.5",
+  "sk": "Bersoal jawab tentang sesuatu perkara dengan menggunakan pelbagai soalan.",
+  "sp": [
+   {
+    "kod": "1.5.1",
+    "teks": "Bersoal jawab menggunakan soalan terbuka untuk meneroka dan mengetahui sesuatu perkara secara bertatasusila."
+   },
+   {
+    "kod": "1.5.2",
+    "teks": "Bersoal jawab dalam pelbagai situasi untuk mengemukakan idea baharu bagi meningkatkan kebolehpasaran diri secara bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.6",
+  "sk": "Mempersembahkan maklumat secara lisan tentang sesuatu perkara dalam pelbagai situasi.",
+  "sp": [
+   {
+    "kod": "1.6.1",
+    "teks": "Mempersembahkan idea dan maklumat dalam pelbagai situasi dengan betul, tepat dan jelas serta menggunakan intonasi yang sesuai secara kreatif dan bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.7",
+  "sk": "Berbincang dan berunding tentang sesuatu perkara.",
+  "sp": [
+   {
+    "kod": "1.7.1",
+    "teks": "Berbincang tentang sesuatu perkara untuk menerima atau menolak hujah secara rasional dan bertatasusila."
+   },
+   {
+    "kod": "1.7.2",
+    "teks": "Berunding secara kritis untuk membuat keputusan dengan memberikan justifikasi tentang sesuatu perkara secara bertatasusila."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Mendengar & Bertutur",
+  "kod": "1.8",
+  "sk": "Mengulas sesuatu perkara, isu atau topik.",
+  "sp": [
+   {
+    "kod": "1.8.1",
+    "teks": "Merumus dan mengulas isu semasa secara kritis dan bernas dengan menggunakan ayat yang gramatis."
+   },
+   {
+    "kod": "1.8.2",
+    "teks": "Merumus dan menilai kekuatan dan kelemahan karya secara kritis dengan menggunakan ayat yang gramatis."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Membaca",
+  "kod": "2.1",
+  "sk": "Membaca secara mekanis pelbagai bahan prosa dan puisi.",
+  "sp": [
+   {
+    "kod": "2.1.1",
+    "teks": "Membaca pelbagai jenis teks untuk mengenal pasti dan membandingkan intonasi serta nada yang sesuai."
+   },
+   {
+    "kod": "2.1.2",
+    "teks": "Membaca petikan prosa dan puisi dengan intonasi yang betul dan nada yang sesuai berdasarkan situasi."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Membaca",
+  "kod": "2.2",
+  "sk": "Membaca untuk memahami makna perkataan, rangkai kata, istilah, serta ungkapan dan ayat dalam pelbagai bahan.",
+  "sp": [
+   {
+    "kod": "2.2.1",
+    "teks": "Membaca untuk mengenal pasti persamaan dan perbezaan maklumat daripada bahan dan sumber yang berbeza dengan betul menggunakan pelbagai teknik bacaan."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Membaca",
+  "kod": "2.3",
+  "sk": "Membaca untuk memproses maklumat daripada pelbagai bahan.",
+  "sp": [
+   {
+    "kod": "2.3.1",
+    "teks": "Membaca, menilai dan membandingkan bahan teks yang berbeza dengan betul berdasarkan bukti yang terdapat dalam teks menggunakan teknik bacaan yang sesuai."
+   },
+   {
+    "kod": "2.3.2",
+    "teks": "Membaca untuk mengenal pasti dan menyelesaikan masalah daripada pelbagai bahan menggunakan teknik bacaan yang sesuai."
+   },
+   {
+    "kod": "2.3.3",
+    "teks": "Membaca untuk membuat inferens daripada pelbagai bahan dengan betul menggunakan teknik bacaan yang sesuai."
+   },
+   {
+    "kod": "2.3.4",
+    "teks": "Membaca untuk membuat ulasan daripada pelbagai bahan dengan menggunakan analogi yang betul dan tepat menggunakan teknik bacaan yang sesuai."
+   },
+   {
+    "kod": "2.3.5",
+    "teks": "Membaca untuk merumus pandangan daripada penulis yang berbeza tentang sesuatu isu berdasarkan bukti secara rasional menggunakan teknik bacaan yang sesuai."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Membaca",
+  "kod": "2.4",
+  "sk": "Membaca secara ekstensif pelbagai bahan untuk mengukuhkan penguasaan bahasa dan meluaskan pengetahuan bagi pembangunan diri.",
+  "sp": [
+   {
+    "kod": "2.4.1",
+    "teks": "Membaca pelbagai bahan ilmiah untuk membuat refleksi bagi meningkatkan pengetahuan dalam pelbagai bidang ilmu."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Menulis",
+  "kod": "3.1",
+  "sk": "Menulis untuk menerangkan makna kata dan istilah, rangkai kata, ungkapan dan ayat.",
+  "sp": [
+   {
+    "kod": "3.1.1",
+    "teks": "Menulis untuk menjelaskan maksud ayat dalam sesuatu petikan dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Menulis",
+  "kod": "3.2",
+  "sk": "Menulis untuk mengemukakan maklumat tentang sesuatu perkara.",
+  "sp": [
+   {
+    "kod": "3.2.1",
+    "teks": "Menulis untuk membuat justifikasi berdasarkan penilaian sesuatu perkara dengan menggunakan ayat yang gramatis."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Menulis",
+  "kod": "3.3",
+  "sk": "Menulis untuk melengkapkan maklumat dalam pelbagai bahan.",
+  "sp": [
+   {
+    "kod": "3.3.1",
+    "teks": "Menulis untuk melengkapkan maklumat dengan membuat pertimbangan yang relevan dalam pelbagai bahan."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Menulis",
+  "kod": "3.4",
+  "sk": "Menulis untuk menghasilkan sesuatu penulisan secara terancang.",
+  "sp": [
+   {
+    "kod": "3.4.1",
+    "teks": "Menulis kerangka karangan dengan menyusun dan menganalisis isi penting secara terancang."
+   },
+   {
+    "kod": "3.4.2",
+    "teks": "Menulis untuk menghuraikan perenggan isi secara kritis dan kreatif dengan menggunakan bahasa yang gramatis."
+   },
+   {
+    "kod": "3.4.3",
+    "teks": "Menulis untuk menghasilkan pelbagai jenis karangan yang lengkap dengan menggunakan bahasa berbudaya."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Menulis",
+  "kod": "3.5",
+  "sk": "Menulis untuk mengolah maklumat bagi menghasilkan pelbagai bentuk penulisan dan grafik.",
+  "sp": [
+   {
+    "kod": "3.5.1",
+    "teks": "Menulis untuk mengolah maklumat dan membuat justifikasi daripada pelbagai bahan dan sumber bagi menghasilkan pelbagai bentuk penulisan dan bahan grafik dengan menggunakan ayat yang sesuai."
+   },
+   {
+    "kod": "3.5.2",
+    "teks": "Menulis untuk mengolah dan menghubung kait maklumat daripada pelbagai sumber bagi menghasilkan penulisan dan bahan grafik dengan menggunakan ayat yang gramatis dan penanda wacana yang sesuai."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Menulis",
+  "kod": "3.6",
+  "sk": "Mengedit dan memurnikan pelbagai teks.",
+  "sp": [
+   {
+    "kod": "3.6.1",
+    "teks": "Memurnikan kesalahan bahasa dan menganalisis kejituan serta kesinambungan idea dalam pelbagai teks."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Seni Bahasa",
+  "kod": "4.1",
+  "sk": "Memahami dan mengapresiasi karya sastera.",
+  "sp": [
+   {
+    "kod": "4.1.1",
+    "teks": "Memahami dan mengapresiasi untuk menghubung kait aspek yang menarik dalam prosa moden dan prosa tradisional."
+   },
+   {
+    "kod": "4.1.2",
+    "teks": "Memahami dan mengapresiasi untuk menghubung kait aspek yang menarik dalam puisi moden dan puisi tradisional."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Seni Bahasa",
+  "kod": "4.2",
+  "sk": "Memahami dan menggunakan peribahasa dalam lisan dan penulisan.",
+  "sp": [
+   {
+    "kod": "4.2.1",
+    "teks": "Memahami dan menggunakan perbandingan semacam, kata-kata hikmat, kiasan, madah pujangga dan bahasa berirama dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Seni Bahasa",
+  "kod": "4.3",
+  "sk": "Menghasilkan karya kreatif dalam bentuk prosa dan puisi.",
+  "sp": [
+   {
+    "kod": "4.3.1",
+    "teks": "Menghasilkan skrip drama dengan menggunakan bahasa yang sesuai dan menarik."
+   },
+   {
+    "kod": "4.3.2",
+    "teks": "Menghasilkan gurindam secara tertib, menggunakan idea yang kreatif serta bahasa yang indah."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Seni Bahasa",
+  "kod": "4.4",
+  "sk": "Mempersembahkan pelbagai prosa dan puisi secara kreatif.",
+  "sp": [
+   {
+    "kod": "4.4.1",
+    "teks": "Mempersembahkan drama dalam bentuk multimedia secara kreatif dan menarik."
+   },
+   {
+    "kod": "4.4.2",
+    "teks": "Mempersembahkan seloka dan gurindam dengan nada dan intonasi yang sesuai menggunakan pelbagai media secara kreatif."
+   },
+   {
+    "kod": "4.4.3",
+    "teks": "Mempersembahkan sedutan novel secara langsung dengan kreatif dan menarik."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Tatabahasa",
+  "kod": "5.1",
+  "sk": "Memahami dan menggunakan bentuk kata yang sesuai dalam pelbagai bidang",
+  "sp": [
+   {
+    "kod": "5.1.1",
+    "teks": "Mengaplikasi bentuk kata tunggal dan kata majmuk dalam pelbagai laras bahasa dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.1.2",
+    "teks": "Mengaplikasi pelbagai kata terbitan dalam pelbagai laras bahasa dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.1.3",
+    "teks": "Mengaplikasi bentuk kata ganda dan akronim dalam pelbagai laras bahasa dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Tatabahasa",
+  "kod": "5.2",
+  "sk": "Memahami dan menggunakan golongan kata yang sesuai dalam pelbagai bidang",
+  "sp": [
+   {
+    "kod": "5.2.1",
+    "teks": "Memahami dan menggunakan golongan kata dalam pelbagai laras bahasa dengan betul mengikut konteks."
+   }
+  ]
+ },
+ {
+  "ting": 5,
+  "skill": "Tatabahasa",
+  "kod": "5.3",
+  "sk": "Memahami dan menggunakan ayat yang sesuai dalam pelbagai bidang",
+  "sp": [
+   {
+    "kod": "5.3.1",
+    "teks": "Memahami dan menggunakan frasa dalam pelbagai laras bahasa dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.3.2",
+    "teks": "Memahami dan menggunakan ayat terbitan dengan betul mengikut konteks."
+   },
+   {
+    "kod": "5.3.3",
+    "teks": "Memahami dan menggunakan ayat majmuk yang betul mengikut konteks."
+   },
+   {
+    "kod": "5.3.4",
+    "teks": "Memahami dan menggunakan ragam ayat yang betul mengikut konteks."
+   }
+  ]
+ }
+]
