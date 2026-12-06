@@ -190,9 +190,7 @@
     files.forEach((f) => fd.append('images', f.file));
     const btn = form.querySelector('[type=submit]'); btn.disabled = true;
     try {
-      const r = await fetch('/api/submissions', { method: 'POST', body: fd });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(data.error || 'Ralat penghantaran.');
+      const data = await api('/api/submissions', { method: 'POST', body: fd });
       toast(data.message || 'Sumbangan dihantar untuk semakan.');
       form.reset(); files.forEach((f) => URL.revokeObjectURL(f.url)); files = []; renderPreviews(); setPeringkat('rendah'); fillFormSelects();
     } catch (ex) { err.textContent = ex.message; err.hidden = false; }

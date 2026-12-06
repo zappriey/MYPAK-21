@@ -4,3 +4,4 @@ data/*.db-*
 uploads/*
 !uploads/.gitkeep
 .env
+public/demo-data.js

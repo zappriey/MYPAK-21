@@ -19,6 +19,7 @@
         <h1 class="font-display text-xl font-extrabold text-nilam-900 mt-3">Panel Admin</h1><p class="text-sm text-slate-500">Portal Pedagogi-BM 21</p></div>
       <div><label class="lbl" for="l-user">Nama pengguna</label><input id="l-user" class="field" autocomplete="username" required></div>
       <div><label class="lbl" for="l-pass">Kata laluan</label><input id="l-pass" type="password" class="field" autocomplete="current-password" required></div>
+      <p id="demo-login-hint" hidden class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2 text-center"></p>
       <p id="login-error" role="alert" class="text-sm font-semibold text-rose-700" hidden></p>
       <button class="btn btn-primary w-full">Log Masuk</button>
       <a href="/" class="block text-center text-sm text-nilam-600">← Kembali ke portal</a>
@@ -67,6 +68,8 @@
     .nav-item[aria-current="page"] { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 3px 0 0 #f59e0b; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.25rem; }
   </style>
+  <script src="/demo-data.js"></script>
+  <script src="/js/demo-api.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/admin.js"></script>
 </body>
