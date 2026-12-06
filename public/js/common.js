@@ -10,6 +10,12 @@ window.MP = (() => {
       o.body = JSON.stringify(o.json);
       delete o.json;
     }
+    if (window.MP_DEMO) {
+      let body = o.body;
+      if (typeof body === 'string') body = JSON.parse(body);
+      try { return await window.MP_DEMO.handle((o.method || 'GET').toUpperCase(), url, body); }
+      catch (e) { if (!e.status) e.status = 500; throw e; }
+    }
     const res = await fetch(url, o);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { const e = new Error(data.error || 'Ralat ' + res.status); e.status = res.status; throw e; }

@@ -289,6 +289,8 @@ function createApp({ db, uploadDir, secureCookie = false, publicDir = path.join(
   app.use('/api', (req, res) => res.status(404).json({ error: 'Tidak ditemui.' }));
 
   app.use('/uploads', express.static(uploadDir, { fallthrough: false, maxAge: '7d' }));
+  // Fail data Mod Demo hanya untuk hosting statik (Vercel); pelayan penuh tidak menggunakannya.
+  app.get('/demo-data.js', (req, res) => res.type('application/javascript').send('/* mod pelayan penuh */'));
   app.get('/admin', (req, res) => res.sendFile(path.join(publicDir, 'admin.html')));
   app.use(express.static(publicDir, { extensions: ['html'] }));
   app.use((err, req, res, next) => {

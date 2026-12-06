@@ -44,7 +44,21 @@ npm test               # ujian API (node:test)
 
 Format JSON: `[{"level": "Tingkatan 1", "skill": "Membaca", "kod": "2.1", "sk": "…", "sp": [{"kod": "2.1.1", "teks": "…"}]}]`. Medan `ting: 4` juga diterima sebagai ganti `level`.
 
-## Hosting
+## Fasa 1: Frontend di Vercel (Mod Demo)
+
+Fail `vercel.json` menyediakan portal dan panel admin sebagai laman statik dalam **Mod Demo**. Data benih (aktiviti, DSKP, model, kandungan) dibina ke dalam `public/demo-data.js` dan semua fungsi API ditiru dalam pelayar (`public/js/demo-api.js`). Perubahan seperti sumbangan, kelulusan dan suntingan admin disimpan dalam pelayar pengguna itu sahaja dan **tidak dikongsi** antara pengguna. Akaun admin demo: `admin` / `demo1234`.
+
+Langkah import:
+1. Log masuk ke [vercel.com](https://vercel.com) dengan akaun GitHub.
+2. **Add New… → Project**, pilih repo `MYPAK-21` (benarkan akses Vercel kepada repo jika diminta).
+3. Biarkan tetapan lalai: Vercel membaca `vercel.json` (Framework: Other, Build Command `node scripts/build-demo.js`, Output Directory `public`).
+4. Klik **Deploy**. Portal di `/`, panel admin di `/admin`.
+
+Untuk menguji Mod Demo secara setempat: `node scripts/build-demo.js && npx serve public`.
+
+Fasa seterusnya (data dikongsi sebenar) memerlukan pangkalan data luaran seperti Vercel Postgres/Neon atau Supabase serta storan gambar (Vercel Blob), kerana SQLite dan folder `uploads/` tidak kekal di Vercel.
+
+## Hosting pelayan penuh
 
 Aplikasi ini memerlukan pelayan Node.js dengan storan kekal untuk `DB_FILE` dan `UPLOAD_DIR`, contohnya Render, Railway, Fly.io atau VPS. GitHub Pages dan Netlify statik tidak sesuai kerana sistem ini mempunyai pangkalan data dan log masuk admin.
 
