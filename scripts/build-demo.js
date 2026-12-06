@@ -1,4 +1,7 @@
-// Jana public/demo-data.js daripada data benih supaya frontend boleh dihoskan secara statik (cth. Vercel) dalam Mod Demo.
+// Build frontend statik (cth. Vercel):
+// - public/seed.json   : data benih (digunakan oleh setup() dalam Google Apps Script)
+// - public/config.js   : URL backend Google Sheets daripada pemboleh ubah GAS_URL (jika ada)
+// - public/demo-data.js: data Mod Demo (hanya apabila GAS_URL tiada)
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -17,6 +20,19 @@ const data = {
   dskp,
   sources: levels.map((level) => ({ level, title: 'DSKP KSSM Bahasa Melayu Tingkatan 4 & 5', uploadedAt: new Date().toISOString().slice(0, 10) }))
 };
-const out = path.join(root, 'public', 'demo-data.js');
-fs.writeFileSync(out, '/* Dijana oleh scripts/build-demo.js */\nwindow.MP_DEMO_DATA = ' + JSON.stringify(data) + ';\n');
-console.log(`[build-demo] ${path.relative(root, out)}: ${activities.length} aktiviti, ${models.length} model, ${dskp.length} SK DSKP`);
+const pub = (f) => path.join(root, 'public', f);
+fs.writeFileSync(pub('seed.json'), JSON.stringify(data));
+
+const gasUrl = (process.env.GAS_URL || '').trim();
+if (gasUrl) {
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(gasUrl)) {
+    console.warn('[build] AMARAN: GAS_URL sepatutnya berbentuk https://script.google.com/macros/s/<ID>/exec');
+  }
+  fs.writeFileSync(pub('config.js'), '/* Dijana oleh scripts/build-demo.js */\nwindow.MP_CONFIG = ' + JSON.stringify({ gasUrl }) + ';\n');
+  fs.writeFileSync(pub('demo-data.js'), '/* Backend Google Sheets aktif: Mod Demo dimatikan */\n');
+  console.log('[build] Backend Google Sheets aktif: ' + gasUrl);
+} else {
+  fs.writeFileSync(pub('demo-data.js'), '/* Dijana oleh scripts/build-demo.js */\nwindow.MP_DEMO_DATA = ' + JSON.stringify(data) + ';\n');
+  console.log('[build] Mod Demo (GAS_URL tidak ditetapkan)');
+}
+console.log(`[build] ${activities.length} aktiviti, ${models.length} model, ${dskp.length} SK DSKP`);

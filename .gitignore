@@ -5,3 +5,4 @@ uploads/*
 !uploads/.gitkeep
 .env
 public/demo-data.js
+public/seed.json
