@@ -7,8 +7,11 @@ const root = path.join(__dirname, '..');
 function buildGas() {
   const handler = fs.readFileSync(path.join(root, 'public', 'js', 'handler.js'), 'utf8')
     .replace(/^if \(typeof module !== 'undefined'.*$/m, '').trimEnd();
-  const adapter = fs.readFileSync(path.join(root, 'apps-script', 'adapter.js'), 'utf8').trimEnd();
-  return '// FAIL DIJANA — jangan edit terus. Sumber: public/js/handler.js + apps-script/adapter.js (npm run build:gas)\n\n' + handler + '\n\n' + adapter + '\n';
+  const read = (f) => fs.readFileSync(path.join(root, 'apps-script', f), 'utf8').trimEnd();
+  // setup() diletakkan paling atas supaya ia menjadi fungsi lalai dalam senarai "Run" editor Apps Script.
+  return '// FAIL DIJANA — jangan edit terus. Sumber: apps-script/setup.js + public/js/handler.js + apps-script/adapter.js (npm run build:gas)\n' +
+    '// CARA GUNA: pilih fungsi "setup" dalam senarai lungsur di atas, kemudian tekan Run.\n\n' +
+    read('setup.js') + '\n\n' + handler + '\n\n' + read('adapter.js') + '\n';
 }
 
 if (require.main === module) {

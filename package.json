@@ -1,7 +1,7 @@
 {
   "name": "mypak-21",
   "version": "1.0.0",
-  "description": "Portal Pedagogi-BM 21: direktori aktiviti PAK-21, perkongsian guru dan Penjana RPH Pintar",
+  "description": "MYPAK-21: direktori aktiviti PAK-21, perkongsian guru dan Penjana RPH Pintar",
   "main": "src/index.js",
   "type": "commonjs",
   "scripts": {

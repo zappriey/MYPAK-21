@@ -10,6 +10,7 @@
 //   limit(kind) -> boolean                                        // pilihan: had kadar (true = dibenarkan)
 // }
 function MP_createHandler(env) {
+  if (!env || !env.db) throw new Error('Fungsi dalaman. Dalam editor Apps Script, pilih fungsi "setup" dalam senarai lungsur dan tekan Run.');
   var SKILLS = ['Mendengar & Bertutur', 'Membaca', 'Menulis', 'Seni Bahasa', 'Tatabahasa'];
   var MODES = ['Bukan Digital (Kos Rendah)', 'Digital Interaktif', 'Main Peranan / Kinestetik'];
   var PHASES = ['Set Induksi', 'Langkah Perkembangan', 'Pengukuhan / Penutup'];
@@ -180,7 +181,7 @@ function MP_createHandler(env) {
     }
     if (p === '/admin/activities' && method === 'GET') return published().map(clone);
     if (p === '/admin/activities' && method === 'POST') {
-      var na = { id: rid('act-'), steps: [], likes: 0, images: [], isCommunity: false, status: 'published', adminNote: '', createdAt: now(), author: 'Pangkalan Data Teras Pedagogi-BM 21', school: '', level: '' };
+      var na = { id: rid('act-'), steps: [], likes: 0, images: [], isCommunity: false, status: 'published', adminNote: '', createdAt: now(), author: 'Pangkalan Data Teras MYPAK-21', school: '', level: '' };
       applyActivity(na, body); db.activities.push(na); env.save('activities');
       return clone(na);
     }

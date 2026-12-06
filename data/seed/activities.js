@@ -1,6 +1,6 @@
 // Pangkalan data teras 20 aktiviti PAK-21 dan 3 sumbangan komuniti (dipindahkan daripada laman asal Google Sites).
 // Semua kandungan boleh dikemas kini melalui Papan Pemuka Admin.
-const CORE = 'Pangkalan Data Teras Pedagogi-BM 21';
+const CORE = 'Pangkalan Data Teras MYPAK-21';
 
 const a = (o) => ({ author: CORE, school: '', isCommunity: false, ...o });
 
