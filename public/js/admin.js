@@ -123,7 +123,7 @@
 
   // ---------- Pengepala ----------
   function header() {
-    const h = content.header;
+    const h = { ...content.header, tabs: window.MP.withKenali(content.header.tabs) };
     view().innerHTML = `<div class="card space-y-4">
       <div class="grid md:grid-cols-3 gap-3">${field('h-name', 'Nama Portal', h.name)}${field('h-badge', 'Lencana', h.badge)}${field('h-sub', 'Subtajuk', h.subtitle)}</div>
       <h2 class="font-bold text-nilam-900 pt-2">Tab Navigasi</h2>

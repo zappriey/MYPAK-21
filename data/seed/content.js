@@ -5,6 +5,7 @@ module.exports = {
     badge: 'Inovasi PdP',
     subtitle: 'Direktori PAK-21 & Permainan Bahasa Melayu DSKP',
     tabs: [
+      { id: 'kenali', label: 'Halaman Utama', visible: true },
       { id: 'direktori', label: 'Direktori Aktiviti PAK-21', visible: true },
       { id: 'sumbangan', label: 'Sumbangan & Perkongsian Guru', visible: true },
       { id: 'penjana', label: 'Penjana RPH & Panduan PBD', visible: true }
