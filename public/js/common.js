@@ -124,7 +124,7 @@ window.MP = (() => {
   }
 
   // Tab "Kenali MYPAK-21" sentiasa wujud sebagai tab pertama, walaupun kandungan tersimpan (Google Sheets/SQLite) dicipta sebelum tab ini ditambah.
-  const KENALI_TAB = { id: 'kenali', label: 'Kenali MYPAK-21', visible: true };
+  const KENALI_TAB = { id: 'kenali', label: 'Halaman Utama', visible: true };
   function withKenali(tabs) {
     const list = Array.isArray(tabs) ? tabs.slice() : [];
     return list.some((t) => t.id === 'kenali') ? list : [{ ...KENALI_TAB }, ...list];

@@ -36,18 +36,6 @@ window.MP_TOUR = (() => {
         { sel: '[data-tour="p-sksp"]', title: 'Tandakan SK dan SP', body: 'Tandakan SP yang mahu diajar. SK berlabel Disyorkan sepadan dengan model pilihan anda.' },
         { sel: '[data-tour="p-pak"]', title: 'Pilih aktiviti dan salin RPH', body: 'Pilih aktiviti PAK-21, semak pratonton RPH, kemudian tekan Salin RPH atau Muat Turun .doc.' }
       ]
-    },
-    admin: {
-      name: 'Panel Admin',
-      intro: 'Untuk pentadbir portal sahaja. Di sini sumbangan guru disemak dan kandungan setiap segmen dikemas kini.',
-      tip: 'Semak sumbangan baharu sekurang-kurangnya seminggu sekali supaya guru tidak menunggu lama.',
-      stuck: 'Terlupa kata laluan? Hubungi pentadbir utama portal untuk menetapkan semula akaun anda.',
-      steps: [
-        { title: 'Log masuk', body: 'Tekan Log Masuk Admin di footer dan masukkan nama pengguna serta kata laluan admin.' },
-        { title: 'Semak sumbangan baharu', body: 'Buka setiap sumbangan, sunting jika perlu, kemudian luluskan, minta pembetulan atau tolak.' },
-        { title: 'Sunting kandungan segmen', body: 'Ubah teks pengepala, hero, borang, penjana dan footer tanpa menyentuh kod.' },
-        { title: 'Urus DSKP dan model', body: 'Import DSKP baharu untuk mengaktifkan tahap lain, dan kemas kini model pengajaran.' }
-      ]
     }
   };
 

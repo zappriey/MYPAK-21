@@ -62,7 +62,6 @@
     }
     const ts = e.target.closest('[data-tour-start]');
     if (ts) return startTour(ts.dataset.tourStart);
-    if (e.target.closest('[data-k-scroll]')) return scrollToGuide();
     const gp = e.target.closest('[data-kguide]');
     if (gp) { state.guide = gp.dataset.kguide; renderGuide(); }
   });
@@ -81,9 +80,10 @@
     $('#k-guide-pills').innerHTML = ids.map((id) => `<button type="button" class="pill" role="tab" data-kguide="${esc(id)}" aria-selected="${id === cur}" aria-pressed="${id === cur}">${esc(TOUR.GUIDES[id].name)}</button>`).join('');
     const g = TOUR.GUIDES[cur];
     const tabVisible = state.content.header.tabs.some((t) => t.id === cur && t.visible);
-    const action = cur === 'admin'
-      ? '<a href="/admin" class="btn btn-ghost"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Buka Panel Admin</a>'
-      : (tabVisible ? `<button type="button" data-tour-start="${esc(cur)}" class="btn btn-green"><i class="fa-solid fa-play" aria-hidden="true"></i> Mula Panduan Interaktif</button>` : '');
+    const action = [
+      tabVisible ? `<button type="button" data-tour-start="${esc(cur)}" class="btn btn-green"><i class="fa-solid fa-play" aria-hidden="true"></i> Mula Panduan Interaktif</button>` : '',
+      `<a href="/panduan/panduan-${esc(cur)}.pdf" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-regular fa-file-pdf text-rose-700" aria-hidden="true"></i> Panduan Bertulis (PDF)</a>`
+    ].join('');
     $('#k-guide-body').innerHTML = `
       <p class="text-sm text-slate-600 mb-4">${esc(g.intro)}</p>
       <ol class="grid grid-cols-1 md:grid-cols-2 gap-3">${g.steps.map((s, i) => `
@@ -93,7 +93,7 @@
         <div class="p-4 rounded-xl bg-emas-50 border border-emas-100"><p class="text-sm font-bold text-amber-800">Tip</p><p class="text-sm text-slate-700 mt-0.5">${esc(g.tip)}</p></div>
         <div class="p-4 rounded-xl bg-nilam-50 border border-nilam-100"><p class="text-sm font-bold text-nilam-700">Jika tersekat</p><p class="text-sm text-slate-700 mt-0.5">${esc(g.stuck)}</p></div>
       </div>
-      ${action ? `<div class="mt-4">${action}</div>` : ''}`;
+      <div class="mt-4 flex flex-wrap gap-2">${action}</div>`;
   }
 
   $('#mobile-menu-btn').addEventListener('click', (e) => {
