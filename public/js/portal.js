@@ -1,8 +1,9 @@
 (() => {
-  const { esc, api, SKILLS, MODES, PHASES, skillBadge, toast, copy } = window.MP;
+  const { esc, api, SKILLS, MODES, PHASES, skillBadge, toast, copy, withKenali } = window.MP;
+  const TOUR = window.MP_TOUR;
   const $ = (s, r = document) => r.querySelector(s);
-  const state = { content: null, activities: [], skill: '', liked: new Set(JSON.parse(localStorage.getItem('mp_liked') || '[]')), modalAct: null };
-  const TAB_ICONS = { direktori: 'fa-layer-group text-emas-400', sumbangan: 'fa-users-rays text-zamrud-500', penjana: 'fa-wand-magic-sparkles text-emas-400' };
+  const state = { ready: false, current: '', pendingTour: '', content: null, activities: [], skill: '', liked: new Set(JSON.parse(localStorage.getItem('mp_liked') || '[]')), modalAct: null };
+  const TAB_ICONS = { kenali: 'fa-house text-emas-400', direktori: 'fa-layer-group text-emas-400', sumbangan: 'fa-users-rays text-zamrud-500', penjana: 'fa-wand-magic-sparkles text-emas-400' };
 
   // ---------------- Navigasi ----------------
   function renderNav() {
@@ -12,8 +13,9 @@
     $('#f-text').textContent = (state.content.footer || {}).text || '';
     document.title = h.name + ' | Inovasi PAK-21 & PBP Bahasa Melayu';
     const n = state.content.stats.communityCount;
+    document.querySelectorAll('[data-k-name]').forEach((el) => { el.textContent = h.name; });
     $('#nav').innerHTML = h.tabs.filter((t) => t.visible).map((t) => `
-      <a href="#${esc(t.id)}" data-tab-link="${esc(t.id)}" class="nav-btn px-3.5 py-2.5 rounded-t-lg text-sm font-semibold transition flex items-center gap-2 text-blue-100 hover:text-white hover:bg-white/10">
+      <a href="#${esc(t.id)}" data-tab-link="${esc(t.id)}" class="nav-btn px-3 py-2.5 rounded-t-lg text-sm font-semibold transition flex items-center gap-2 xl:whitespace-nowrap text-blue-100 hover:text-white hover:bg-white/10">
         <i class="fa-solid ${TAB_ICONS[t.id] || 'fa-circle'}" aria-hidden="true"></i><span>${esc(t.label)}</span>
         ${t.id === 'sumbangan' ? `<span class="bg-emas-500 text-nilam-900 text-xs font-bold px-1.5 py-0.5 rounded-full">${n}</span>` : ''}
       </a>`).join('');
@@ -22,7 +24,13 @@
   function showTab() {
     const tabs = state.content.header.tabs.filter((t) => t.visible).map((t) => t.id);
     let id = location.hash.slice(1);
-    if (!tabs.includes(id)) id = tabs[0] || 'direktori';
+    if (!tabs.includes(id)) {
+      // Pelawat kali pertama dibawa ke Kenali MYPAK-21; pelawat yang kembali terus ke segmen kerja pertama.
+      const work = tabs.filter((t) => t !== 'kenali');
+      id = (TOUR.isFirstVisit() && tabs.includes('kenali')) ? 'kenali' : (work[0] || tabs[0] || 'direktori');
+    }
+    TOUR.markVisited();
+    state.current = id;
     document.querySelectorAll('[data-tab]').forEach((s) => { s.hidden = s.dataset.tab !== id; });
     document.querySelectorAll('#nav [data-tab-link]').forEach((a) => {
       const on = a.dataset.tabLink === id;
@@ -31,13 +39,68 @@
     });
     $('#nav').classList.add('hidden'); $('#nav').classList.add('md:flex');
     $('#mobile-menu-btn').setAttribute('aria-expanded', 'false');
+    afterShow();
+  }
+
+  // Panduan: mulakan panduan yang diminta, atau tawarkan kad sambutan kali pertama segmen dibuka.
+  function afterShow() {
+    if (!state.ready) return;
+    const id = state.current;
+    if (state.pendingTour === id) { state.pendingTour = ''; TOUR.start(id); }
+    else if (id !== 'kenali') TOUR.offerWelcome(id);
+  }
+  function startTour(id) {
+    if (state.current === id) return TOUR.start(id);
+    state.pendingTour = id; location.hash = id;
+  }
+  const scrollToGuide = () => $('#panduan-segmen').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-help]')) {
+      if (state.current === 'kenali' || !TOUR.GUIDES[state.current]) { if (state.current !== 'kenali') location.hash = 'kenali'; setTimeout(scrollToGuide, 50); }
+      else TOUR.start(state.current);
+      return;
+    }
+    const ts = e.target.closest('[data-tour-start]');
+    if (ts) return startTour(ts.dataset.tourStart);
+    if (e.target.closest('[data-k-scroll]')) return scrollToGuide();
+    const gp = e.target.closest('[data-kguide]');
+    if (gp) { state.guide = gp.dataset.kguide; renderGuide(); }
+  });
+
+  // ---------------- Kenali MYPAK-21 ----------------
+  function renderKenali() {
+    $('#k-total').textContent = state.content.stats.totalActivities;
+    $('#k-models').textContent = pj.models.length;
+    const lv = pj.levels.map((l) => l.level);
+    if (lv.length) $('#k-faq-levels').textContent = `Buat masa ini DSKP ${lv.join(', ')}. Tahap lain akan aktif selepas admin memuat naik DSKPnya.`;
+    renderGuide();
+  }
+  function renderGuide() {
+    const ids = Object.keys(TOUR.GUIDES);
+    const cur = ids.includes(state.guide) ? state.guide : ids[0];
+    $('#k-guide-pills').innerHTML = ids.map((id) => `<button type="button" class="pill" role="tab" data-kguide="${esc(id)}" aria-selected="${id === cur}" aria-pressed="${id === cur}">${esc(TOUR.GUIDES[id].name)}</button>`).join('');
+    const g = TOUR.GUIDES[cur];
+    const tabVisible = state.content.header.tabs.some((t) => t.id === cur && t.visible);
+    const action = cur === 'admin'
+      ? '<a href="/admin" class="btn btn-ghost"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Buka Panel Admin</a>'
+      : (tabVisible ? `<button type="button" data-tour-start="${esc(cur)}" class="btn btn-green"><i class="fa-solid fa-play" aria-hidden="true"></i> Mula Panduan Interaktif</button>` : '');
+    $('#k-guide-body').innerHTML = `
+      <p class="text-sm text-slate-600 mb-4">${esc(g.intro)}</p>
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-3">${g.steps.map((s, i) => `
+        <li class="flex gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50"><span class="flex-shrink-0 w-8 h-8 rounded-full bg-zamrud-700 text-white font-extrabold flex items-center justify-center">${i + 1}</span>
+        <span><span class="block font-bold text-nilam-900">${esc(s.title)}</span><span class="block text-sm text-slate-600 leading-relaxed mt-0.5">${esc(s.body)}</span></span></li>`).join('')}</ol>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+        <div class="p-4 rounded-xl bg-emas-50 border border-emas-100"><p class="text-sm font-bold text-amber-800">Tip</p><p class="text-sm text-slate-700 mt-0.5">${esc(g.tip)}</p></div>
+        <div class="p-4 rounded-xl bg-nilam-50 border border-nilam-100"><p class="text-sm font-bold text-nilam-700">Jika tersekat</p><p class="text-sm text-slate-700 mt-0.5">${esc(g.stuck)}</p></div>
+      </div>
+      ${action ? `<div class="mt-4">${action}</div>` : ''}`;
   }
 
   $('#mobile-menu-btn').addEventListener('click', (e) => {
     const nav = $('#nav'); const open = nav.classList.toggle('hidden') === false;
     e.currentTarget.setAttribute('aria-expanded', String(open));
   });
-  window.addEventListener('hashchange', () => { showTab(); window.scrollTo({ top: 0 }); });
+  window.addEventListener('hashchange', () => { window.scrollTo({ top: 0 }); showTab(); });
 
   // ---------------- Direktori ----------------
   function renderHero() {
@@ -326,6 +389,7 @@
   async function init() {
     try {
       state.content = await api('/api/content');
+      state.content.header.tabs = withKenali(state.content.header.tabs);
       const [models, levels] = await Promise.all([api('/api/models'), api('/api/dskp/levels')]);
       pj.models = models; pj.levels = levels;
       if (!models.some((m) => m.id === pj.model) && models[0]) pj.model = models[0].id;
@@ -337,6 +401,8 @@
       $('#community-skill-filter').innerHTML += opts(SKILLS);
       showTab();
       await Promise.all([loadActivities(), loadCommunity(), loadDskp()]);
+      renderKenali();
+      state.ready = true; afterShow();
     } catch (e) { toast('Gagal memuatkan portal: ' + e.message, 'err'); }
   }
   init();

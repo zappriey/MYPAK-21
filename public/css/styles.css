@@ -14,3 +14,5 @@
 .btn-green { background: #047857; color: #fff; } .btn-green:hover { background: #065f46; }
 .btn-ghost { background: #fff; color: #334155; border: 1px solid #cbd5e1; } .btn-ghost:hover { background: #f8fafc; }
 [hidden] { display: none !important; }
+.tour-target { position: relative; z-index: 45; border-radius: 1rem; outline: 3px solid #f59e0b; outline-offset: 4px; box-shadow: 0 0 0 4px rgba(245,158,11,.25), 0 0 0 100vmax rgba(15,23,42,.55); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }

@@ -29,7 +29,7 @@ const j = async (url, opts = {}) => {
 test('kandungan & aktiviti awam', async () => {
   const c = await j('/api/content');
   assert.equal(c.body.stats.totalActivities, 23);
-  assert.equal(c.body.header.tabs.length, 3);
+  assert.equal(c.body.header.tabs.length, 4);
   const all = await j('/api/activities');
   assert.equal(all.body.length, 23);
   const tb = await j('/api/activities?skill=' + encodeURIComponent('Tatabahasa'));
