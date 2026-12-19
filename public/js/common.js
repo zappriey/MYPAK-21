@@ -96,13 +96,24 @@ window.MP = (() => {
   const SKILLS = ['Mendengar & Bertutur', 'Membaca', 'Menulis', 'Seni Bahasa', 'Tatabahasa'];
   const MODES = ['Bukan Digital (Kos Rendah)', 'Digital Interaktif', 'Main Peranan / Kinestetik'];
   const PHASES = ['Set Induksi', 'Langkah Perkembangan', 'Pengukuhan / Penutup'];
+  // Satu warna bagi setiap kemahiran: lencana, kad aktiviti dan titik pada pil penapis.
   const SKILL_BADGE = {
     'Mendengar & Bertutur': 'bg-blue-100 text-blue-800',
-    'Membaca': 'bg-emerald-100 text-emerald-800',
+    'Membaca': 'bg-purple-100 text-purple-800',
     'Menulis': 'bg-amber-100 text-amber-800',
-    'Seni Bahasa': 'bg-purple-100 text-purple-800',
-    'Tatabahasa': 'bg-rose-100 text-rose-800'
+    'Seni Bahasa': 'bg-rose-100 text-rose-800',
+    'Tatabahasa': 'bg-emerald-100 text-emerald-800'
   };
+  const SKILL_CARD = {
+    'Mendengar & Bertutur': 'bg-blue-50 border border-blue-200 border-t-4 border-t-blue-500',
+    'Membaca': 'bg-purple-50 border border-purple-200 border-t-4 border-t-purple-500',
+    'Menulis': 'bg-amber-50 border border-amber-200 border-t-4 border-t-amber-500',
+    'Seni Bahasa': 'bg-rose-50 border border-rose-200 border-t-4 border-t-rose-500',
+    'Tatabahasa': 'bg-emerald-50 border border-emerald-200 border-t-4 border-t-emerald-500'
+  };
+  const SKILL_DOT = { 'Mendengar & Bertutur': 'bg-blue-500', 'Membaca': 'bg-purple-500', 'Menulis': 'bg-amber-500', 'Seni Bahasa': 'bg-rose-500', 'Tatabahasa': 'bg-emerald-500' };
+  const skillCard = (s) => SKILL_CARD[s] || 'bg-white border border-slate-200';
+  const skillDot = (s) => SKILL_DOT[s] || 'bg-slate-400';
   const skillBadge = (s) => SKILL_BADGE[s] || 'bg-slate-100 text-slate-700';
 
   function toast(msg, type = 'ok') {
@@ -130,5 +141,5 @@ window.MP = (() => {
     return list.some((t) => t.id === 'kenali') ? list : [{ ...KENALI_TAB }, ...list];
   }
 
-  return { esc, api, SKILLS, MODES, PHASES, skillBadge, toast, copy, withKenali };
+  return { esc, api, SKILLS, MODES, PHASES, skillBadge, skillCard, skillDot, toast, copy, withKenali };
 })();

@@ -1,5 +1,5 @@
 (() => {
-  const { esc, api, SKILLS, MODES, PHASES, skillBadge, toast, copy, withKenali } = window.MP;
+  const { esc, api, SKILLS, MODES, PHASES, skillBadge, skillCard, skillDot, toast, copy, withKenali } = window.MP;
   const TOUR = window.MP_TOUR;
   const $ = (s, r = document) => r.querySelector(s);
   const state = { ready: false, current: '', pendingTour: '', content: null, activities: [], skill: '', liked: new Set(JSON.parse(localStorage.getItem('mp_liked') || '[]')), modalAct: null };
@@ -115,7 +115,7 @@
   }
 
   function renderSkillPills() {
-    $('#skill-pills').innerHTML = ['', ...SKILLS].map((s) => `<button class="pill" data-skill="${esc(s)}" aria-pressed="${state.skill === s}">${s ? esc(s) : 'Semua Kemahiran'}</button>`).join('');
+    $('#skill-pills').innerHTML = ['', ...SKILLS].map((s) => `<button class="pill" data-skill="${esc(s)}" aria-pressed="${state.skill === s}">${s ? `<span class="inline-block w-2.5 h-2.5 rounded-full ${skillDot(s)} mr-1.5 align-middle" aria-hidden="true"></span>${esc(s)}` : 'Semua Kemahiran'}</button>`).join('');
   }
   $('#skill-pills').addEventListener('click', (e) => {
     const b = e.target.closest('[data-skill]'); if (!b) return;
@@ -140,24 +140,24 @@
     } catch (e) { toast(e.message, 'err'); }
   }
 
-  // Kad sumbangan komuniti dibezakan dengan latar hijau muda, jalur hijau di atas, nama guru dan butang hijau.
+  // Warna kad mengikut kemahiran DSKP. Sumbangan komuniti ditanda dengan lencana Sumbangan Guru dan nama guru.
   const card = (a) => `
-    <article class="card-hover ${a.isCommunity ? 'bg-zamrud-50 border border-zamrud-100 border-t-4 border-t-zamrud-600' : 'bg-white border border-slate-200'} rounded-2xl p-5 flex flex-col gap-3">
+    <article class="card-hover ${skillCard(a.skill)} rounded-2xl p-5 flex flex-col gap-3">
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold px-2.5 py-1 rounded-md ${skillBadge(a.skill)}">${esc(a.skill)}</span>
-        ${a.isCommunity ? '<span class="text-[11px] font-bold text-white bg-zamrud-700 px-2.5 py-1 rounded-full"><i class="fa-solid fa-users" aria-hidden="true"></i> Sumbangan Guru</span>'
+        ${a.isCommunity ? '<span class="text-[11px] font-bold text-white bg-nilam-900 px-2.5 py-1 rounded-full"><i class="fa-solid fa-users" aria-hidden="true"></i> Sumbangan Guru</span>'
           : `<span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock" aria-hidden="true"></i> ${esc(a.duration)}</span>`}
       </div>
       <h3 class="font-display text-lg font-bold text-nilam-900 leading-snug">${esc(a.title)}</h3>
-      ${a.isCommunity ? `<p class="text-xs font-semibold text-zamrud-700 -mt-1"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Oleh ${esc(a.author)}${a.school ? ' · ' + esc(a.school) : ''}</p>` : ''}
+      ${a.isCommunity ? `<p class="text-xs font-semibold text-slate-700 -mt-1"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Oleh ${esc(a.author)}${a.school ? ' · ' + esc(a.school) : ''}</p>` : ''}
       <p class="text-sm text-slate-600 leading-relaxed flex-grow line-clamp-3">${esc(a.summary)}</p>
-      <div class="flex flex-wrap gap-1.5 pt-3 border-t ${a.isCommunity ? 'border-zamrud-100' : 'border-slate-100'}">
-        <span class="text-xs ${a.isCommunity ? 'bg-white' : 'bg-slate-100'} text-slate-700 px-2 py-0.5 rounded-md">${esc(a.mode)}</span>
-        <span class="text-xs font-semibold bg-emas-50 text-amber-700 px-2 py-0.5 rounded-md">${esc(a.phase)}</span>
+      <div class="flex flex-wrap gap-1.5 pt-3 border-t border-black/5">
+        <span class="text-xs bg-white text-slate-700 px-2 py-0.5 rounded-md">${esc(a.mode)}</span>
+        <span class="text-xs font-semibold bg-white text-amber-800 px-2 py-0.5 rounded-md">${esc(a.phase)}</span>
         ${a.level ? `<span class="text-xs bg-nilam-50 text-nilam-700 px-2 py-0.5 rounded-md">${esc(a.level)}</span>` : ''}
       </div>
       <div class="flex gap-2">
-        <button class="btn ${a.isCommunity ? 'btn-green' : 'btn-primary'} flex-grow" data-open="${esc(a.id)}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Lihat Panduan RPH</button>
+        <button class="btn btn-primary flex-grow" data-open="${esc(a.id)}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Lihat Panduan RPH</button>
         <button class="btn btn-ghost" data-like="${esc(a.id)}" aria-label="Suka aktiviti ini" aria-pressed="${state.liked.has(a.id)}"><i class="fa-${state.liked.has(a.id) ? 'solid' : 'regular'} fa-heart text-rose-600" aria-hidden="true"></i> <span>${a.likes}</span></button>
       </div>
     </article>`;
